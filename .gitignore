@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+*.spec
+
+# PyInstaller build artifacts
+backend/build/
+backend/dist/
+backend/build_spec/
+backend/build_work/
+
+# Temporary files
+backend/uploads/
+backend/results/
+*.log
+
+# Release packages (binaries)
+*.zip
+*.tar.gz
+*.exe
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env

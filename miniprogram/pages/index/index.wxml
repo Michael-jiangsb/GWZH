@@ -1,0 +1,64 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+
+  <!-- 顶部 Logo 区 -->
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit" />
+    <view class="header-text">
+      <text class="title">机关公文排版助手</text>
+      <text class="subtitle">一键规范，符合国家公文标准</text>
+    </view>
+  </view>
+
+  <!-- 标准说明卡片 -->
+  <view class="card tips-card">
+    <view class="card-title">
+      <text class="card-icon">📋</text>
+      <text>排版规范说明</text>
+    </view>
+    <view wx:for="{{tips}}" wx:key="index" class="tip-item">
+      <text class="tip-dot">·</text>
+      <text class="tip-text">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 文件选择区 -->
+  <view class="card upload-card" bindtap="chooseFile">
+    <view wx:if="{{!fileName}}" class="upload-placeholder">
+      <image class="upload-icon" src="/images/upload.png" mode="aspectFit"/>
+      <text class="upload-hint">点击选择 Word 文档</text>
+      <text class="upload-ext">支持 .docx 格式</text>
+    </view>
+    <view wx:else class="file-info">
+      <image class="file-icon" src="/images/docx.png" mode="aspectFit"/>
+      <view class="file-meta">
+        <text class="file-name">{{fileName}}</text>
+        <text class="file-size">{{fileSize}}</text>
+      </view>
+      <text class="file-change">重选</text>
+    </view>
+  </view>
+
+  <!-- 进度条（上传中显示） -->
+  <view wx:if="{{status === 'uploading'}}" class="progress-wrap">
+    <progress percent="{{progress}}" stroke-width="8" activeColor="#2563c7" backgroundColor="#e0e7f3" active show-info/>
+    <text class="progress-label">正在上传并排版，请稍候…</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{status === 'error'}}" class="error-box">
+    <text class="error-icon">⚠️</text>
+    <text class="error-msg">{{errMsg}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <button
+    class="btn-primary submit-btn"
+    bindtap="startFormat"
+    disabled="{{status === 'uploading' || !filePath}}"
+    loading="{{status === 'uploading'}}"
+  >
+    {{status === 'uploading' ? '排版中…' : '开始排版'}}
+  </button>
+
+</view>

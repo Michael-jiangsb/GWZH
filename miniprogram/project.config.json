@@ -1,0 +1,13 @@
+{
+  "desc": "关于我们的小程序",
+  "setting": {
+    "urlCheck": false
+  },
+  "condition": {
+    "search": { "list": [] },
+    "conversation": { "list": [] },
+    "plugin": { "list": [] },
+    "gamePlugin": { "list": [] },
+    "miniprogram": { "list": [] }
+  }
+}

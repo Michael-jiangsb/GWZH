@@ -1,0 +1,73 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+
+  <!-- 成功动画区 -->
+  <view class="success-zone">
+    <view class="check-circle">
+      <text class="check-icon">✓</text>
+    </view>
+    <text class="success-title">排版完成！</text>
+    <text class="success-sub">您的公文已按国家标准规范排版</text>
+  </view>
+
+  <!-- 文件信息卡 -->
+  <view class="card file-card">
+    <view class="file-row">
+      <image class="doc-icon" src="/images/docx.png" mode="aspectFit"/>
+      <view class="file-info">
+        <text class="file-name">{{filename}}</text>
+        <text class="file-tip">点击下方按钮下载到手机</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 规范说明 -->
+  <view class="card spec-card">
+    <view class="spec-title">
+      <text class="spec-icon">📄</text>
+      <text>已应用排版规范</text>
+    </view>
+    <view class="spec-grid">
+      <view class="spec-item">
+        <text class="spec-label">标题字体</text>
+        <text class="spec-value">方正小标宋，22磅</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-label">正文字体</text>
+        <text class="spec-value">仿宋_GB2312，16磅</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-label">行距</text>
+        <text class="spec-value">固定值 28磅</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-label">页边距</text>
+        <text class="spec-value">上37 下35 左28 右26mm</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-label">一级标题</text>
+        <text class="spec-value">黑体 16磅</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-label">二级标题</text>
+        <text class="spec-value">楷体 16磅</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <button
+    class="btn-primary dl-btn"
+    bindtap="downloadFile"
+    loading="{{downloading}}"
+    disabled="{{downloading}}"
+  >
+    {{downloading ? '下载中…' : (downloaded ? '再次下载' : '📥 下载排版文档')}}
+  </button>
+
+  <view class="btn-row">
+    <button wx:if="{{downloaded}}" class="btn-secondary preview-btn" bindtap="previewFile">预览文档</button>
+    <button class="btn-secondary back-btn" bindtap="goBack">重新排版</button>
+  </view>
+
+</view>

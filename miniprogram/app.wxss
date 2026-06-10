@@ -1,0 +1,35 @@
+/* app.wxss - 全局样式 */
+page {
+  background: #f4f6fb;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #222;
+}
+
+/* 通用按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #1a3a6e 0%, #2563c7 100%);
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  border: none;
+  box-shadow: 0 6rpx 24rpx rgba(37,99,199,0.22);
+}
+
+.btn-primary:active {
+  opacity: 0.88;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #2563c7;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: 2rpx solid #2563c7;
+}
+
+.btn-secondary:active {
+  opacity: 0.8;
+}
